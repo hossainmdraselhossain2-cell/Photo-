@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasel Trader | AI Neural System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- External Libraries -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="icon-box">
+                    <i data-lucide="zap"></i>
+                </div>
+                <div class="brand">
+                    <h1>Rasel <span>Trader</span></h1>
+                    <div class="status-indicator">
+                        <span class="pulse"></span>
+                        <p>NEURAL ENGINE LIVE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="voiceBtn" class="icon-btn" title="Toggle Voice">
+                    <i data-lucide="volume-2" id="voiceIcon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left: Upload Card -->
+            <section class="upload-section">
+                <div id="dropZone" class="glass-card upload-box">
+                    <div id="uploadPrompt" class="prompt">
+                        <i data-lucide="cloud-upload"></i>
+                        <h3>Upload Chart Screenshot</h3>
+                        <p>Support: 1m, 5m, 15m, 1H charts</p>
+                    </div>
+                    
+                    <div id="previewArea" class="hidden">
+                        <div class="scanner-line"></div>
+                        <img id="imagePreview" src="" alt="Market Chart">
+                        <button id="resetBtn" class="reset-btn"><i data-lucide="refresh-cw"></i></button>
+                    </div>
+                    
+                    <input type="file" id="fileInput" hidden accept="image/*">
+                </div>
+            </section>
+
+            <!-- Right: Prediction Panel -->
+            <section class="analysis-section">
+                <div id="idleState" class="glass-card idle-view">
+                    <i data-lucide="brain-circuit"></i>
+                    <p>Awaiting Market Data...</p>
+                </div>
+
+                <div id="resultState" class="hidden">
+                    <div id="signalCard" class="glass-card result-card">
+                        <div class="card-header">
+                            <div class="title-group">
+                                <span class="label">PREDICTION</span>
+                                <h2 id="predictDirection">--</h2>
+                            </div>
+                            <div class="timer-group">
+                                <span id="countdown">60s</span>
+                                <p>ENTRY WINDOW</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <small>PROBABILITY</small>
+                                <strong id="predictProb">--%</strong>
+                            </div>
+                            <div class="stat-item">
+                                <small>TIMEFRAME</small>
+                                <strong id="valTF">--</strong>
+                            </div>
+                            <div class="stat-item">
+                                <small>STRENGTH</small>
+                                <strong id="valStrength">--</strong>
+                            </div>
+                        </div>
+
+                        <div class="logic-area">
+                            <small>TECHNICAL LOGIC</small>
+                            <p id="valReasoning">Analysis pending...</p>
+                        </div>
+                    </div>
+
+                    <!-- Voice Script Card -->
+                    <div class="glass-card voice-card">
+                        <div class="voice-header">
+                            <i data-lucide="mic"></i>
+                            <span>AI ANALYST SCRIPT</span>
+                        </div>
+                        <p id="valVoiceScript"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Disclaimer -->
+        <footer class="disclaimer">
+            <p>Risk Warning: Binary options trading involves significant risk. Rasel Trader AI is for analytical assistance only.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

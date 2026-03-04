@@ -1,0 +1,114 @@
+/* Core Theme */
+:root {
+    --bg: #05070a;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --neon-blue: #00e0ff;
+    --call-color: #00ff9d;
+    --put-color: #ff2e63;
+    --text-dim: rgba(255, 255, 255, 0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg);
+    color: white;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header Styles */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.logo-area { display: flex; gap: 1rem; align-items: center; }
+
+.icon-box {
+    background: rgba(0, 224, 255, 0.1);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 224, 255, 0.2);
+}
+
+.icon-box i { color: var(--neon-blue); width: 32px; height: 32px; }
+
+.brand h1 { font-size: 1.8rem; font-weight: 900; letter-spacing: -1px; }
+.brand span { color: var(--neon-blue); }
+
+.status-indicator { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.pulse { width: 8px; height: 8px; background: var(--call-color); border-radius: 50%; box-shadow: 0 0 10px var(--call-color); animation: pulseAnim 2s infinite; }
+
+/* Workspace Layout */
+.workspace { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; }
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    padding: 2rem;
+}
+
+/* Upload Area */
+.upload-box {
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.upload-box:hover { border-color: var(--neon-blue); background: rgba(0, 224, 255, 0.02); }
+
+#previewArea { width: 100%; height: 100%; position: relative; }
+#imagePreview { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+
+.scanner-line {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue);
+    animation: scanAnim 3s linear infinite;
+    z-index: 10;
+}
+
+/* Result Cards */
+.result-card { border-left: 8px solid #333; margin-bottom: 1.5rem; }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
+
+#predictDirection { font-size: 4rem; font-weight: 900; font-style: italic; line-height: 1; }
+#countdown { font-size: 2rem; font-weight: 700; color: var(--neon-blue); font-family: monospace; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.stat-item { background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 16px; text-align: center; }
+.stat-item small { display: block; font-size: 10px; color: var(--text-dim); margin-bottom: 4px; }
+
+.voice-card { background: rgba(0, 224, 255, 0.05); padding: 1.5rem; border: 1px dashed var(--neon-blue); }
+.voice-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--neon-blue); font-weight: bold; font-size: 12px; }
+
+/* Utilities */
+.hidden { display: none !important; }
+.icon-btn { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 12px; border-radius: 12px; cursor: pointer; }
+
+/* Animations */
+@keyframes pulseAnim { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+@keyframes scanAnim { 0% { top: 0; } 100% { top: 100%; } }
+
+@media (max-width: 900px) {
+    .workspace { grid-template-columns: 1fr; }
+}
